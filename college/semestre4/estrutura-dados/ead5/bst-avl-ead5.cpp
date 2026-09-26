@@ -54,9 +54,10 @@ int main() {
 
         lista_adicionar(acoes_submenu, {"Ler Arquivo Texto", [&]() {
             std::ifstream arquivo;
-            if (!abrir_arquivo_leitura_candidatos(arquivo, {
-                    "arquivo_ead5_q1.txt",
-                    "ead5/arquivo_ead5_q1.txt"})) {
+            std::string caminhos[] = {
+                "arquivo_ead5_q1.txt",
+                "ead5/arquivo_ead5_q1.txt"};
+            if (!abrir_arquivo_leitura_candidatos(arquivo, caminhos)) {
                 return;
             }
             tree_apply_ops_stream(root, arquivo);

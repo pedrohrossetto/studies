@@ -1,12 +1,30 @@
 #ifndef _HPP_MENU_FUNCOES
 #define _HPP_MENU_FUNCOES
 
-#include <functional>
 #include <iostream>
+
+// Substitui std::function<void()> para não depender da lib <functional>.
+// Guarda qualquer callable (lambda, função, etc.) por meio de type erasure manual.
+struct AcaoBase {
+    virtual void chamar() = 0;
+    virtual ~AcaoBase() {}
+};
+
+template<typename F>
+struct AcaoImpl : AcaoBase {
+    F f;
+    AcaoImpl(const F& f) : f(f) {}
+    void chamar() override { f(); }
+};
 
 struct MenuAcao {
     const char* nome;
-    std::function<void()> executar;
+    AcaoBase* executar;
+
+    MenuAcao(const char* nome, AcaoBase* executar) : nome(nome), executar(executar) {}
+
+    template<typename F>
+    MenuAcao(const char* nome, F funcao) : nome(nome), executar(new AcaoImpl<F>(funcao)) {}
 };
 
 struct NodoMenu {
@@ -27,9 +45,7 @@ inline ListaMenuAcao lista_criar() {
 }
 
 inline void lista_adicionar(ListaMenuAcao& lista, MenuAcao acao) {
-    NodoMenu* novo = new NodoMenu;
-    novo->acao     = acao;
-    novo->proximo  = nullptr;
+    NodoMenu* novo = new NodoMenu{acao, nullptr};
 
     if (lista.cabeca == nullptr) {
         lista.cabeca = novo;
@@ -60,13 +76,14 @@ inline void menu_executar(const ListaMenuAcao& lista, int indice) {
     NodoMenu* atual = lista.cabeca;
     for (int i = 0; i < indice; i++)
         atual = atual->proximo;
-    atual->acao.executar();
+    atual->acao.executar->chamar();
 }
 
 inline void lista_liberar(ListaMenuAcao& lista) {
     NodoMenu* atual = lista.cabeca;
     while (atual != nullptr) {
         NodoMenu* proximo = atual->proximo;
+        delete atual->acao.executar;
         delete atual;
         atual = proximo;
     }

@@ -3,8 +3,6 @@
 
 #include <iostream>
 #include <cstdio>
-#include <string>
-#include <limits>
 #include <cstdlib>
 #include <ctime>
 #include <iomanip>
@@ -13,15 +11,22 @@
  * @brief Limpa o buffer de entrada do cin de forma segura.
  * @details Remove qualquer caractere residual (como o '\n') que possa estragar o próximo getline.
  */
+inline void descartar_ate_nova_linha() {
+    int c;
+    while ((c = std::cin.get()) != '\n' && c != EOF) {
+        // descarta o caractere residual
+    }
+}
+
 inline void limpar_buffer() {
     if (std::cin.bad()) {
         std::cin.clear();
     }
     if (std::cin.fail()) {
         std::cin.clear();
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        descartar_ate_nova_linha();
     } else if (std::cin.rdbuf()->in_avail() > 0 || std::cin.peek() == '\n') {
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        descartar_ate_nova_linha();
     }
 }
 
@@ -87,7 +92,7 @@ inline int lerInteiroValido(const std::string& mensagem) {
         }
         std::cout << "[ERRO] Entrada inválida. Digite apenas números inteiros.\n";
         std::cin.clear();
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        descartar_ate_nova_linha();
     }
 }
 

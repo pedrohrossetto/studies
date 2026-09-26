@@ -1,8 +1,6 @@
 #ifndef ARVORE_BINARIA_HPP
 #define ARVORE_BINARIA_HPP
-#include <algorithm>
 #include <iostream>
-#include <string>
 #include "utils_plus.hpp"
 
 
@@ -101,7 +99,9 @@ inline int tree_height(TreeNode* root){
         return -1;
     }
     else {
-        return 1 + std::max(tree_height(root->left),tree_height(root->right));
+        int h_esq = tree_height(root->left);
+        int h_dir = tree_height(root->right);
+        return 1 + (h_esq > h_dir ? h_esq : h_dir);
     }
 }
 

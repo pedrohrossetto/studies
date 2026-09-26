@@ -119,9 +119,10 @@ int main() {
     lista_adicionar(acoes, {"Q5 — Ler arquivo e aplicar operações", [&]() {
         tree_clear(root);
         std::ifstream arquivo;
-        if (!abrir_arquivo_leitura_candidatos(arquivo, {
-                "arquivo_ead4_q5.txt",
-                "ead4/arquivo_ead4_q5.txt"})) {
+        std::string caminhos[] = {
+            "arquivo_ead4_q5.txt",
+            "ead4/arquivo_ead4_q5.txt"};
+        if (!abrir_arquivo_leitura_candidatos(arquivo, caminhos)) {
             return;
         }
         avl_set_rotation_trace(true);

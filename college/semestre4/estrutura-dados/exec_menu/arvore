@@ -1,0 +1,8 @@
+digraph BinaryTree {
+    node [shape=circle, style=filled, fillcolor=lightgreen];
+    "0x559e6d21a580" [label="42"];
+    "null_l_0x559e6d21a580" [shape=point];
+    "0x559e6d21a580" -> "null_l_0x559e6d21a580";
+    "null_r_0x559e6d21a580" [shape=point];
+    "0x559e6d21a580" -> "null_r_0x559e6d21a580";
+}

@@ -3,7 +3,6 @@
 
 #include <iostream>
 #include <fstream>
-#include <string>
 #include <cstdlib>
 
 // ID Graphviz = endereço do nó (único). O valor só entra no label.

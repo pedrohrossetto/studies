@@ -3,10 +3,7 @@
 
 #include <iostream>
 #include <fstream>
-#include <string>
 #include <cstring>
-#include <cerrno>
-#include <initializer_list>
 
 /**
  * @brief Tenta abrir um arquivo para leitura e fornece feedback detalhado em caso de falha.
@@ -25,13 +22,8 @@ inline bool abrir_arquivo_leitura(std::ifstream &arquivo, const std::string &cam
         std::cerr << "\n[ERRO DE ARQUIVO]" << std::endl;
         std::cerr << "Operação: Abertura para LEITURA" << std::endl;
         std::cerr << "Caminho tentado: " << caminho << std::endl;
-        std::cerr << "Causa provável: " << std::strerror(errno) << std::endl;
-
-        if (errno == ENOENT) {
-            std::cerr << "Dica: Verifique se o arquivo existe na pasta correta ou se a extensão não está duplicada (ex: arquivo.txt.txt)." << std::endl;
-        } else if (errno == EACCES) {
-            std::cerr << "Dica: Permissão negada. O arquivo pode estar aberto em outro programa ou protegido." << std::endl;
-        }
+        std::cerr << "Dica: Verifique se o arquivo existe na pasta correta, se o caminho está certo"
+                      " e se você tem permissão de leitura sobre ele." << std::endl;
         return false;
     }
     return true;
@@ -59,11 +51,7 @@ inline bool abrir_arquivo_escrita(std::ofstream &arquivo, const std::string &cam
         std::cerr << "\n[ERRO DE ARQUIVO]" << std::endl;
         std::cerr << "Operação: Abertura para ESCRITA" << std::endl;
         std::cerr << "Caminho tentado: " << caminho << std::endl;
-        std::cerr << "Causa provável: " << std::strerror(errno) << std::endl;
-
-        if (errno == EACCES) {
-            std::cerr << "Dica: O arquivo pode estar sendo usado por outro programa (como Excel) ou o diretório é somente leitura." << std::endl;
-        }
+        std::cerr << "Dica: O arquivo pode estar sendo usado por outro programa (como Excel) ou o diretório é somente leitura." << std::endl;
         return false;
     }
     return true;
@@ -143,10 +131,12 @@ inline bool ler_arquivo_completo(const std::string &caminho, std::string &conteu
  * Tenta abrir o primeiro caminho que existir. Só reporta erro se todos falharem.
  * Útil quando o binário pode ser executado da raiz ou da subpasta (ead4/ead5).
  */
+template<int N>
 inline bool abrir_arquivo_leitura_candidatos(std::ifstream &arquivo,
-                                             std::initializer_list<std::string> caminhos) {
+                                             const std::string (&caminhos)[N]) {
     std::string tentados;
-    for (const auto &caminho : caminhos) {
+    for (int i = 0; i < N; ++i) {
+        const std::string &caminho = caminhos[i];
         if (arquivo.is_open()) {
             arquivo.close();
         }

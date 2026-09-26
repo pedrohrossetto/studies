@@ -1,11 +1,8 @@
 #ifndef ARVORE_AVL_HPP
 #define ARVORE_AVL_HPP
 
-#include <algorithm>
 #include <iostream>
 #include <sstream>
-#include <string>
-#include <istream>
 #include "utils_plus.hpp"
 
 // ── Struct ────────────────────────────────────────────────────────────────────
@@ -38,7 +35,9 @@ inline int avl_height(AVLNode* node) {
 // O(1) — atualiza a altura do nó com base nas alturas dos filhos
 inline void avl_update_height(AVLNode* node) {
     if (!node) return;
-    node->height = 1 + std::max(avl_height(node->left), avl_height(node->right));
+    int h_esq = avl_height(node->left);
+    int h_dir = avl_height(node->right);
+    node->height = 1 + (h_esq > h_dir ? h_esq : h_dir);
 }
 
 // Liga/desliga o print das rotações (LL/RR/LR/RL) durante insert/delete.
@@ -60,7 +59,9 @@ inline int avl_balance(AVLNode* node) {
 // altura recursiva genérica O(n) — use avl_height para consultas normais
 inline int tree_height(AVLNode* root) {
     if (!root) return -1;
-    return 1 + std::max(tree_height(root->left), tree_height(root->right));
+    int h_esq = tree_height(root->left);
+    int h_dir = tree_height(root->right);
+    return 1 + (h_esq > h_dir ? h_esq : h_dir);
 }
 
 // ── Busca ─────────────────────────────────────────────────────────────────────
