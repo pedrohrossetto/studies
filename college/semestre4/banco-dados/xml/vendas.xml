@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Vendas (#cod_venda, data, total_venda)
+     Vendas_itens (#cod_item, quantidade, valor_unitario, valor_total)
+     Cada venda contém seus itens. -->
+
+<vendas>
+    <venda id_venda="1">
+        <data>2026-10-21</data>
+        <total_venda>100.00</total_venda>
+        <vendas_itens>
+            <item id_item="1">
+                <quantidade>2</quantidade>
+                <valor_unitario>50.00</valor_unitario>
+                <valor_total>100.00</valor_total>
+            </item>
+        </vendas_itens>
+    </venda>
+    <venda id_venda="2">
+        <data>2026-10-22</data>
+        <total_venda>75.00</total_venda>
+        <vendas_itens>
+            <item id_item="2">
+                <quantidade>3</quantidade>
+                <valor_unitario>25.00</valor_unitario>
+                <valor_total>75.00</valor_total>
+            </item>
+        </vendas_itens>
+    </venda>
+</vendas>

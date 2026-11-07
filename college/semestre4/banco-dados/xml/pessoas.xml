@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<!--
+Pessoas (#id_pessoa, tipo_pessoa, telefone[1,N], nascimento[0,1],
+Conjuges (nome, telefone, endereço),
+Vendas (data, total))
+-->
+
+
+<pessoas>
+    <!-- todas as infos preenchidas -->
+    <pessoa id_pessoa="1">
+        <tipo_pessoa>Cliente</tipo_pessoa>
+        <nome>Claudio</nome>
+        <telefone>
+            <numero>54992327934</numero>
+        </telefone>
+        <nascimento>2003-11-30</nascimento>
+        <conjuges>
+            <nome>Gema</nome>
+            <telefone>54990000001</telefone>
+            <endereço>Deep Step</endereço>
+        </conjuges>
+        <vendas>
+            <data>2026-10-21</data>
+            <total>1000.00</total>
+        </vendas>
+    </pessoa>
+    <!-- nascimento ausente-->
+    <pessoa id_pessoa="2">
+        <tipo_pessoa>Cliente</tipo_pessoa>
+        <nome>Marina</nome>
+        <telefone>
+            <numero>11987654321</numero>
+        </telefone>
+    </pessoa>
+    <!-- nascimento único  e vários telefones. -->
+    <pessoa id_pessoa="3">
+        <tipo_pessoa>Vendedor</tipo_pessoa>
+        <nome>Rafael</nome>
+        <telefone>
+            <numero>11981234567</numero>
+        </telefone>
+        <telefone>
+            <numero>1132345678</numero>
+        </telefone>
+        <telefone>
+            <numero>11999887766</numero>
+        </telefone>
+        <nascimento>1998-04-15</nascimento>
+        <vendas>
+            <data>2026-10-22</data>
+            <total>75.00</total>
+        </vendas>
+        <vendas>
+            <data>2026-10-23</data>
+            <total>120.00</total>
+        </vendas>
+    </pessoa>
+</pessoas>
