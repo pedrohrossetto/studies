@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<profissionais>
+    <profissional>
+        <codigo>0</codigo>
+        <nome>papai noel</nome>
+        <ocupado>ocupado</ocupado>
+        <valor_hora>100</valor_hora>
+        <total_rendimentos>200</total_rendimentos>
+        <agendas>
+            <agenda>
+                <codigo>1</codigo>
+                <data>2026-12-25</data>
+                <hora>10:00</hora>
+                <valor>100</valor>
+            </agenda>
+            <agenda>
+                <codigo>2</codigo>
+                <data>2026-12-24</data>
+                <hora>23:00</hora>
+                <valor>100</valor>
+            </agenda>
+        </agendas>
+    </profissional>
+    <profissional>
+        <codigo>1</codigo>
+        <nome>maria</nome>
+        <ocupado>disponivel</ocupado>
+        <valor_hora>100</valor_hora>
+        <total_rendimentos>100</total_rendimentos>
+        <agendas>
+            <agenda>
+                <codigo>1</codigo>
+                <data>2026-12-24</data>
+                <hora>10:00</hora>
+                <valor>100</valor>
+            </agenda>
+        </agendas>
+    </profissional>
+</profissionais>
